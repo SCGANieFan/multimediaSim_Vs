@@ -69,11 +69,12 @@ OpusApiRet_t OpusDecNormal_c::Run(OpusData_c & iData, OpusData_c & oData) {
         //oData._len = 0;
         return OPUS_API_RET_FAIL;
     }
-    if (ret != _framePcmSample) {
-        LOG(_basePort->print_cb, "%d != %d", _framePcmSample, ret);
+    uint8_t f_cnt = opus_packet_get_nb_frames((const unsigned char*)iData._buf, iData._len);
+    if (ret != (_framePcmSample * f_cnt)) {
+        LOG(_basePort->print_cb, "(%d * %d) != %d", _framePcmSample, f_cnt, ret);
         return OPUS_API_RET_FAIL;
     }
-    oData._len += _framePcmByte;
+    oData._len += _framePcmByte * f_cnt;
     return OPUS_API_RET_SUCCESS;
 }
 
