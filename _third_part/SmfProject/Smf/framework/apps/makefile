@@ -1,6 +1,7 @@
 CUR_DIR := $(dir $(lastword $(MAKEFILE_LIST)))
 
 COMPILE_SRCS := \
+    mmgr/ \
     ssvc/ 
 
 COMPILE_FLAGS += \
