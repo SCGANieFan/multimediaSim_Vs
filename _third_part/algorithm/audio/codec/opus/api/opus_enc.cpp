@@ -140,6 +140,8 @@ OpusRet_t OpusEnc_c::Open() noexcept {
     opus_encoder_ctl(_hd, OPUS_SET_BITRATE((int)_bitRate));
     opus_encoder_ctl(_hd, OPUS_SET_COMPLEXITY((int)_complexity));
     opus_encoder_ctl(_hd, OPUS_SET_SIGNAL((int)_signalType));
+    opus_encoder_ctl(_hd, OPUS_SET_DTX(_useDtx));
+
     _pcmFrameSample = _fs * _frame0p1Ms / 10000;
     _pcmFrameByte = _ch * 2 * _pcmFrameSample;
     _encodedFrameByte = _bitRate * _frame0p1Ms / 80000;
@@ -197,6 +199,11 @@ OpusRet_t OpusEnc_c::Set(uint32_t key, void* val) noexcept {
     case Str2Key("signalType"): {
         _signalType = (uint32_t)val;
         if (_hd) opus_encoder_ctl(_hd, OPUS_SET_SIGNAL(_signalType));
+        break;
+    }
+    case Str2Key("dtx"): {
+        _useDtx = (bool)(uint32_t)val;
+        if (_hd) opus_encoder_ctl(_hd, OPUS_SET_DTX(_useDtx));
         break;
     }
     //case Str2Key("stackTb"): _stackTable = (uint32_t(*)[2])val; break;

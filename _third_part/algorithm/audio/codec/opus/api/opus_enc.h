@@ -37,6 +37,7 @@ public:
     uint32_t _pcmFrameByte = 0;
     uint32_t _encodedFrameByte = 0;
     bool _useVbr = false;
+    bool _useDtx = false;
     bool _isWithHead = false;
 private:
 };
