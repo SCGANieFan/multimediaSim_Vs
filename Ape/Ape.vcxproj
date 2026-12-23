@@ -405,7 +405,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ALGO_AUDIO_PATH)/codec/ape;$(ALGO_AUDIO_PATH)/codec/ape/opt;$(MTF_PATH)/interface/ape;$(MAF_PATH)/interface/ape;$(ALGO_PATH)/base;$(ALGO_AUDIO_PATH)/com;$(MTF_PATH);$(MTF_PATH)/base;$(MTF_PATH)/Porting;$(MTF_PATH)/porting/win32;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ALGO_AUDIO_PATH)/codec/ape;$(ALGO_AUDIO_PATH)/codec/ape/opt;$(MTF_PATH)/interface/ape;$(MAF_PATH)/interface/ape;$(ALGO_PATH)/base;$(ALGO_AUDIO_PATH)/com;$(MTF_PATH);$(MTF_PATH)/base;$(MTF_PATH)/porting;$(MTF_PATH)/porting/win32;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>
